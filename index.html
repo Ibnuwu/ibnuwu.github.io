@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-  <title>Ibnu Hamdun — airseen1 / ibnuwu</title>
-  <meta name="description" content="Personal portfolio of Ibnu Hamdun (airseen1 / ibnuwu). Information Systems student &amp; Tech Enthusiast." />
+  <title>Ibnu Hamdun — @airseen1</title>
+  <meta name="description" content="Personal portfolio of Ibnu Hamdun (@airseen1). Information Systems student &amp; Tech Enthusiast." />
 
   <!-- SEO & Social Meta Tags -->
-  <meta property="og:title" content="Ibnu Hamdun — airseen1 / ibnuwu" />
-  <meta property="og:description" content="Personal portfolio of Ibnu Hamdun (airseen1 / ibnuwu). Information Systems student &amp; Tech Enthusiast." />
+  <meta property="og:title" content="Ibnu Hamdun — @airseen1" />
+  <meta property="og:description" content="Personal portfolio of Ibnu Hamdun (@airseen1). Information Systems student &amp; Tech Enthusiast." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://airsenuwu.is-a.dev/" />
   <meta property="og:site_name" content="airseen1" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:creator" content="@ibnuwu" />
-  <meta name="twitter:title" content="Ibnu Hamdun — airseen1 / ibnuwu" />
-  <meta name="twitter:description" content="Personal portfolio of Ibnu Hamdun (airseen1 / ibnuwu)." />
+  <meta name="twitter:creator" content="@airseen1" />
+  <meta name="twitter:title" content="Ibnu Hamdun — @airseen1" />
+  <meta name="twitter:description" content="Personal portfolio of Ibnu Hamdun (@airseen1)." />
 
   <!-- Favicon (Inline Vector SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2308080a%22/><text y=%2266%22 x=%2228%22 font-family=%22sans-serif%22 font-size=%2252%22 font-weight=%22bold%22 fill=%22%23f4f4f5%22>a</text></svg>" />
@@ -37,15 +37,13 @@
 <body class="is-loading">
 
   <!-- ==========================================================
-       OPENING TRANSITION: APERTURE SHUTTER + AMBIENT BLOOM
+       STAGE 1: KINETIC SPLIT-IRIS OPENING OVERLAY
        ========================================================== -->
-  <div class="aperture-shutter" id="aperture-shutter" aria-hidden="true">
-    <div class="shutter-blade shutter-top"></div>
-    <div class="shutter-blade shutter-bottom"></div>
-    <div class="shutter-center">
-      <span class="shutter-monogram">airseen1</span>
-      <div class="shutter-hairline">
-        <span class="shutter-pulse"></span>
+  <div class="kinetic-iris" id="kinetic-iris" aria-hidden="true">
+    <div class="iris-monogram-wrap">
+      <span class="iris-monogram">airseen1</span>
+      <div class="iris-scan-track">
+        <span class="iris-scan-beam"></span>
       </div>
     </div>
   </div>
@@ -58,14 +56,14 @@
   </div>
 
   <!-- ==========================================================
-       APP SHELL CONTAINER (Mobile-first, max-width: 520px)
+       APP SHELL CONTAINER (100% mobile w/ 14px padding, 480px desktop)
        ========================================================== -->
   <main class="app-shell">
 
     <!-- 1. TOP APP HEADER -->
-    <header class="top-header reveal-item" style="--reveal-order: 0;">
+    <header class="top-header cascade-card" style="--delay: 1;">
       <div class="header-pill-badge">
-        <span>@ibnuwu &bull; airseen1</span>
+        <span>@airseen1</span>
       </div>
       <button
         type="button"
@@ -83,15 +81,15 @@
     </header>
 
     <!-- 2. HERO IDENTITY CARD -->
-    <section class="glass-card hero-card reveal-item" style="--reveal-order: 1;" aria-label="Profile Identity">
+    <section class="glass-card hero-card cascade-card" style="--delay: 2;" aria-label="Profile Identity">
       <div class="hero-identity-row">
         <div class="hero-avatar-frame">
           <img
             src="assets/images/pfp.jpeg"
             alt="Ibnu Hamdun"
             class="hero-avatar-img"
-            width="64"
-            height="64"
+            width="60"
+            height="60"
             loading="eager"
             decoding="async"
             onerror="this.onerror=null; this.src='assets/images/profile/avatar.svg';"
@@ -99,13 +97,13 @@
         </div>
         <div class="hero-identity-meta">
           <h1 class="hero-name">Ibnu Hamdun</h1>
-          <p class="hero-subtitle">airseen1 / ibnuwu</p>
+          <p class="hero-subtitle">@airseen1</p>
         </div>
       </div>
 
       <blockquote class="hero-quote-block">
         <p class="hero-quote-text">
-          &ldquo;I got, I got, I got, I got / Loyalty, got royalty inside my DNA.&rdquo; &mdash; Kendrick Lamar
+          &ldquo;I got Loyalty, got royalty inside my DNA.&rdquo; &mdash; Kendrick Lamar
         </p>
       </blockquote>
 
@@ -119,24 +117,24 @@
       </div>
     </section>
 
-    <!-- 3. SOCIAL ICON DOCK -->
-    <section class="glass-card social-dock-card reveal-item" style="--reveal-order: 2;" aria-label="Social Profiles">
+    <!-- 3. SOCIAL ICON DOCK (4-COLUMN GRID) -->
+    <section class="glass-card social-dock-card cascade-card" style="--delay: 3;" aria-label="Social Profiles">
       <div class="social-dock-grid">
-        <!-- GitHub -->
+        <!-- 1. GitHub -->
         <a href="https://github.com/Ibnuwu" target="_blank" rel="noopener noreferrer" class="social-dock-btn" aria-label="GitHub" title="GitHub">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
           </svg>
         </a>
 
-        <!-- LinkedIn -->
+        <!-- 2. LinkedIn -->
         <a href="https://linkedin.com/in/ibnuhamdun" target="_blank" rel="noopener noreferrer" class="social-dock-btn" aria-label="LinkedIn" title="LinkedIn">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM8 19H5V8h3v11zM6.5 6.732c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zM20 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3V8h3v1.765c1.396-2.586 7-2.777 7 2.476V19z"/>
           </svg>
         </a>
 
-        <!-- Email -->
+        <!-- 3. Email -->
         <a href="mailto:zxhamdun2@gmail.com" class="social-dock-btn" aria-label="Email" title="Email">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="20" height="16" x="2" y="4" rx="2"/>
@@ -144,7 +142,7 @@
           </svg>
         </a>
 
-        <!-- Instagram -->
+        <!-- 4. Instagram -->
         <a href="https://www.instagram.com/airseen1" target="_blank" rel="noopener noreferrer" class="social-dock-btn" aria-label="Instagram" title="Instagram">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
@@ -153,21 +151,21 @@
           </svg>
         </a>
 
-        <!-- Spotify -->
+        <!-- 5. Spotify -->
         <a href="https://open.spotify.com/user/31ddwjupym4fqk5mhjflhzueko7q" target="_blank" rel="noopener noreferrer" class="social-dock-btn" aria-label="Spotify" title="Spotify">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
           </svg>
         </a>
 
-        <!-- Letterboxd -->
+        <!-- 6. Letterboxd -->
         <a href="https://letterboxd.com/Ibnduch/" target="_blank" rel="noopener noreferrer" class="social-dock-btn" aria-label="Letterboxd" title="Letterboxd">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M7.75 3.5a4.25 4.25 0 0 0-3.37 6.84L4 10.5v3l.38.16a4.25 4.25 0 1 0 3.37-10.16zm0 6.5a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5zm8.5-6.5a4.25 4.25 0 1 0 3.37 6.84L20 10.5v3l-.38.16a4.25 4.25 0 1 0-3.37-10.16zm0 6.5a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5zM12 7.75a4.25 4.25 0 1 0 0 8.5 4.25 4.25 0 0 0 0-8.5zm0 6.5a2.25 2.25 0 1 1 0-4.5 2.25 2.25 0 0 1 0 4.5z"/>
           </svg>
         </a>
 
-        <!-- MyAnimeList -->
+        <!-- 7. MyAnimeList -->
         <a href="https://myanimelist.net/profile/Hamduncle" target="_blank" rel="noopener noreferrer" class="social-dock-btn" aria-label="MyAnimeList" title="MyAnimeList">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M8.01 7.63v8.74H5.97v-4.99l-1.23 2.11H3.6l-1.23-2.11v4.99H.33V7.63h1.86l1.97 3.34 1.98-3.34h1.87zm5.55 8.74l-.45-1.56h-2.17l-.46 1.56H8.43l2.58-8.74h2.09l2.58 8.74h-2.12zm-1.54-5.26l-.68 2.37h1.37l-.69-2.37zm8.35 5.26h-4.3V7.63h2.04v6.86h2.26v1.88z"/>
@@ -176,8 +174,8 @@
       </div>
     </section>
 
-    <!-- 4. SEGMENTED PILL NAVIGATION -->
-    <section class="tabs-section reveal-item" id="workspace-tabs" style="--reveal-order: 3;" aria-label="Content Sections">
+    <!-- 4. SEGMENTED PILL NAVIGATION & PANELS -->
+    <section class="tabs-section cascade-card" id="workspace-tabs" style="--delay: 4;" aria-label="Content Sections">
       <div class="segmented-pill-bar" role="tablist" aria-label="Portfolio Categories">
         <button
           type="button"
@@ -208,11 +206,11 @@
         >Blog</button>
       </div>
 
-      <!-- 5. TAB 1: PROJECTS -->
+      <!-- TAB 1: PROJECTS -->
       <div class="tab-panel is-active" id="panel-projects" role="tabpanel" aria-labelledby="tab-btn-projects">
         <div class="projects-stack">
 
-          <!-- Project 1 (Featured Gradient Card): airsenuwu -->
+          <!-- Project 1: airsenuwu -->
           <article class="glass-card project-card project-card-featured">
             <div class="placeholder-frame placeholder-mesh-violet">
               <div class="placeholder-grid-overlay" aria-hidden="true"></div>
@@ -344,7 +342,7 @@
 
           <!-- More Repositories Card -->
           <a href="https://github.com/Ibnuwu?tab=repositories" target="_blank" rel="noopener noreferrer" class="more-repos-card">
-            <span>Explore more repositories on GitHub</span>
+            <span>+ More repositories on GitHub</span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>
@@ -354,7 +352,7 @@
         </div>
       </div>
 
-      <!-- 6. TAB 2: CREATIVE (VISUAL GALLERY PLACEHOLDERS) -->
+      <!-- TAB 2: CREATIVE -->
       <div class="tab-panel" id="panel-creative" role="tabpanel" aria-labelledby="tab-btn-creative" hidden>
         <div class="creative-grid">
           <article class="glass-card creative-slot">
@@ -365,7 +363,7 @@
                 <path d="m21 15-5-5L5 21"/>
               </svg>
             </div>
-            <p class="creative-caption">Artwork Slot 01</p>
+            <p class="creative-caption">Artwork 01</p>
           </article>
 
           <article class="glass-card creative-slot">
@@ -376,7 +374,7 @@
                 <path d="m21 15-5-5L5 21"/>
               </svg>
             </div>
-            <p class="creative-caption">Artwork Slot 02</p>
+            <p class="creative-caption">Artwork 02</p>
           </article>
 
           <article class="glass-card creative-slot">
@@ -387,7 +385,7 @@
                 <path d="m21 15-5-5L5 21"/>
               </svg>
             </div>
-            <p class="creative-caption">Artwork Slot 03</p>
+            <p class="creative-caption">Artwork 03</p>
           </article>
 
           <article class="glass-card creative-slot">
@@ -398,12 +396,12 @@
                 <path d="m21 15-5-5L5 21"/>
               </svg>
             </div>
-            <p class="creative-caption">Artwork Slot 04</p>
+            <p class="creative-caption">Artwork 04</p>
           </article>
         </div>
       </div>
 
-      <!-- 7. TAB 3: BLOG (NOTES EMPTY STATE) -->
+      <!-- TAB 3: BLOG -->
       <div class="tab-panel" id="panel-blog" role="tabpanel" aria-labelledby="tab-btn-blog" hidden>
         <div class="glass-card blog-empty-card">
           <svg class="blog-empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -417,8 +415,8 @@
       </div>
     </section>
 
-    <!-- 9. MINIMALIST FOOTER CARD -->
-    <footer class="glass-card footer-card reveal-item" id="contact" style="--reveal-order: 4;" aria-label="Footer">
+    <!-- 5. MINIMALIST FOOTER CARD -->
+    <footer class="glass-card footer-card cascade-card" id="contact" style="--delay: 5;" aria-label="Footer">
       <a href="mailto:zxhamdun2@gmail.com" class="footer-email-link">zxhamdun2@gmail.com</a>
       <p class="footer-copy">&copy; 2026 Ibnu Hamdun. All rights reserved.</p>
     </footer>
@@ -426,7 +424,7 @@
   </main>
 
   <!-- ==========================================================
-       8. SKULL MODAL / BOTTOM SHEET (ABOUT & TOOLS)
+       6. SKULL MODAL / BOTTOM SHEET (ABOUT & TOOLS)
        ========================================================== -->
   <div
     id="about-modal"
@@ -442,7 +440,7 @@
       <div class="sheet-header">
         <div class="sheet-title-group">
           <h2 class="sheet-title" id="sheet-title">About &amp; Tools</h2>
-          <p class="sheet-subtitle">Ibnu Hamdun &bull; airseen1</p>
+          <p class="sheet-subtitle">Ibnu Hamdun &bull; @airseen1</p>
         </div>
         <button type="button" class="sheet-close-btn" id="about-close-btn" aria-label="Close About and Tools">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -460,7 +458,7 @@
       </div>
 
       <div class="sheet-section">
-        <h3 class="sheet-section-label">Workflow &amp; Tools</h3>
+        <h3 class="sheet-section-label">Tools</h3>
         <div class="sheet-tools-grid">
           <span class="tool-chip">Code Editor</span>
           <span class="tool-chip">Clip Studio Paint</span>

@@ -1,11 +1,11 @@
 /* ==========================================================
-   variables.css — Atmospheric Glass & Soft-Card Dark Tokens
+   variables.css — Editorial Glass & Kinetic Dark Tokens
    ========================================================== */
 
 :root {
-  /* Canvas & Shutter */
+  /* Canvas & Overlay */
   --bg-canvas: #08080a;
-  --bg-shutter: #070709;
+  --bg-iris: #070709;
 
   /* Ambient Mesh Glows */
   --glow-plum: #6d28d926;
@@ -13,8 +13,8 @@
   --glow-amber: #ea580c14;
 
   /* Glass Surfaces */
-  --glass-bg: rgba(22, 22, 26, 0.72);
-  --glass-bg-hover: rgba(28, 28, 34, 0.78);
+  --glass-bg: rgba(20, 20, 24, 0.78);
+  --glass-bg-hover: rgba(28, 28, 34, 0.84);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-border-hover: rgba(255, 255, 255, 0.14);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -24,7 +24,7 @@
     135deg,
     rgba(139, 92, 246, 0.22),
     rgba(236, 72, 153, 0.16),
-    rgba(24, 24, 27, 0.85)
+    rgba(20, 20, 24, 0.88)
   );
   --featured-border: rgba(196, 181, 253, 0.18);
   --featured-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -43,16 +43,17 @@
 
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Layout & Radii */
-  --shell-max-width: 520px;
+  --shell-max-width: 480px;
   --radius-card: 26px;
-  --radius-frame: 18px;
+  --radius-dock: 24px;
   --radius-2xl: 16px;
   --radius-full: 9999px;
 
   /* Motion */
-  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-bloom: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-iris: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }

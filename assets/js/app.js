@@ -1,60 +1,64 @@
 /**
- * app.js — Aperture Opening Transition, Segmented Tabs & About Sheet
- * Ibnu Hamdun (airseen1 / ibnuwu)
+ * app.js — Kinetic Split-Iris Opening, Segmented Tabs & About Sheet
+ * Ibnu Hamdun (@airseen1)
  */
 
 'use strict';
 
 /**
- * 1. Aperture Shutter + Ambient Bloom Reveal
- * Includes a 1200ms failsafe for restricted in-app browsers (e.g., Instagram).
+ * 1. Kinetic Split-Iris + Elastic Card Cascade
+ * Stage 1 (0ms–550ms): Monogram scan-beam & clip-path split-blade wipe
+ * Stage 2 (350ms–900ms): Sequential spring card cascade
+ * Failsafe: 1100ms hard unmount for Instagram / restricted in-app browsers
  */
-function setupOpeningTransition() {
-  const shutter = document.getElementById('aperture-shutter');
+function setupKineticOpening() {
+  const iris = document.getElementById('kinetic-iris');
   const body = document.body;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let finished = false;
+  let revealed = false;
 
-  const completeReveal = () => {
-    if (finished) return;
-    finished = true;
-
+  const revealCards = () => {
+    if (revealed) return;
+    revealed = true;
     body.classList.remove('is-loading');
     body.classList.add('is-revealed');
-
-    if (shutter) {
-      shutter.classList.add('is-opening');
-      window.setTimeout(() => {
-        shutter.classList.add('is-done');
-      }, 680);
-    }
   };
 
   if (reducedMotion) {
-    body.classList.remove('is-loading');
-    body.classList.add('is-revealed');
-    if (shutter) {
-      shutter.classList.add('is-done');
+    revealCards();
+    if (iris) {
+      iris.classList.add('is-unmounted');
     }
-    finished = true;
     return;
   }
 
-  // Trigger aperture reveal right after initial paint
+  // Stage 1: Trigger split-blade wipe shortly after initial paint
   window.requestAnimationFrame(() => {
-    window.setTimeout(completeReveal, 140);
+    window.setTimeout(() => {
+      if (iris) {
+        iris.classList.add('is-wiping');
+      }
+    }, 120);
   });
 
-  // Critical failsafe: forcefully clear shutter even if load events stall
+  // Stage 2: Begin elastic card cascade as the iris parts
+  window.setTimeout(revealCards, 350);
+
+  // Unmount iris after wipe finishes
   window.setTimeout(() => {
-    body.classList.remove('is-loading');
-    body.classList.add('is-revealed');
-    if (shutter) {
-      shutter.classList.add('is-opening', 'is-done');
+    if (iris) {
+      iris.classList.add('is-unmounted');
     }
-    finished = true;
-  }, 1200);
+  }, 700);
+
+  // Critical 1100ms failsafe for stalled animations in in-app browsers
+  window.setTimeout(() => {
+    revealCards();
+    if (iris) {
+      iris.classList.add('is-wiping', 'is-unmounted');
+    }
+  }, 1100);
 }
 
 /**
@@ -162,7 +166,7 @@ function setupAboutSheet() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  setupOpeningTransition();
+  setupKineticOpening();
   setupSegmentedTabs();
   setupAboutSheet();
 });
