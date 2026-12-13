@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="google" content="notranslate" />
 
   <title>Ibnu Hamdun — @airseen1</title>
   <meta name="description" content="Personal portfolio of Ibnu Hamdun (@airseen1). Information Systems student &amp; Tech Enthusiast." />
@@ -37,13 +38,14 @@
 <body class="is-loading">
 
   <!-- ==========================================================
-       STAGE 1: KINETIC SPLIT-IRIS OPENING OVERLAY
+       OPENING TRANSITION: LYRIC SPLASH + CURTAIN LIFT
        ========================================================== -->
-  <div class="kinetic-iris" id="kinetic-iris" aria-hidden="true">
-    <div class="iris-monogram-wrap">
-      <span class="iris-monogram">airseen1</span>
-      <div class="iris-scan-track">
-        <span class="iris-scan-beam"></span>
+  <div class="lyric-splash" id="lyric-splash" aria-hidden="true">
+    <div class="splash-content">
+      <p class="splash-lyric">&ldquo;I got Loyalty, got royalty inside my DNA.&rdquo;</p>
+      <span class="splash-caption">&mdash; Kendrick Lamar</span>
+      <div class="splash-progress-track">
+        <span class="splash-progress-line"></span>
       </div>
     </div>
   </div>
@@ -56,31 +58,36 @@
   </div>
 
   <!-- ==========================================================
-       APP SHELL CONTAINER (100% mobile w/ 14px padding, 480px desktop)
+       APP SHELL CONTAINER
        ========================================================== -->
   <main class="app-shell">
 
-    <!-- 1. TOP APP HEADER -->
-    <header class="top-header cascade-card" style="--delay: 1;">
-      <div class="header-pill-badge">
-        <span>@airseen1</span>
+    <!-- 1. SLEEK MODERN TOP HEADER -->
+    <header class="modern-header cascade-card" style="--delay: 1;">
+      <div class="header-brand">
+        <svg class="header-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="15" y1="4" x2="9" y2="20" />
+          <circle cx="17.5" cy="17.5" r="2" fill="currentColor" stroke="none" />
+        </svg>
+        <span class="header-handle">@airseen1</span>
       </div>
+
       <button
         type="button"
-        class="skull-trigger-btn"
+        class="header-info-trigger"
         id="about-trigger-btn"
         aria-label="Open About and Tools"
         aria-controls="about-modal"
         aria-expanded="false"
-        title="About &amp; Tools"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
           <path d="M240-120v-120H160v-240q0-134 93-227t227-93q134 0 227 93t93 227v240h-80v120H240Zm80-80h80v-80h40v80h80v-80h40v80h80v-120h80v-160q0-100-70-170t-170-70q-100 0-170 70t-70 170v160h80v120Zm40-200q33 0 56.5-23.5T440-480q0-33-23.5-56.5T360-560q-33 0-56.5 23.5T280-480q0 33 23.5 56.5T360-400Zm240 0q33 0 56.5-23.5T680-480q0-33-23.5-56.5T600-560q-33 0-56.5 23.5T520-480q0 33 23.5 56.5T600-400Zm-160 80h80l-40-80-40 80Zm40 120Z"/>
         </svg>
+        <span class="header-info-label">INFO</span>
       </button>
     </header>
 
-    <!-- 2. HERO IDENTITY CARD -->
+    <!-- 2. ULTRA-CLEAN HERO CARD -->
     <section class="glass-card hero-card cascade-card" style="--delay: 2;" aria-label="Profile Identity">
       <div class="hero-identity-row">
         <div class="hero-avatar-frame">
@@ -88,8 +95,8 @@
             src="assets/images/pfp.jpeg"
             alt="Ibnu Hamdun"
             class="hero-avatar-img"
-            width="60"
-            height="60"
+            width="64"
+            height="64"
             loading="eager"
             decoding="async"
             onerror="this.onerror=null; this.src='assets/images/profile/avatar.svg';"
@@ -101,20 +108,13 @@
         </div>
       </div>
 
-      <blockquote class="hero-quote-block">
-        <p class="hero-quote-text">
-          &ldquo;I got Loyalty, got royalty inside my DNA.&rdquo; &mdash; Kendrick Lamar
-        </p>
-      </blockquote>
-
-      <div class="hero-cta-row">
-        <a href="#workspace-tabs" class="pill-btn pill-btn-primary" id="hero-view-projects">
-          <span>View Projects</span>
-        </a>
-        <a href="#contact" class="pill-btn pill-btn-secondary" id="hero-contact-link">
-          <span>Contact</span>
-        </a>
-      </div>
+      <a href="#workspace-tabs" class="hero-single-cta" id="hero-view-projects">
+        <span>View Projects</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <polyline points="19 12 12 19 5 12" />
+        </svg>
+      </a>
     </section>
 
     <!-- 3. SOCIAL ICON DOCK (4-COLUMN GRID) -->

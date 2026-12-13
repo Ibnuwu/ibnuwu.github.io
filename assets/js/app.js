@@ -6,13 +6,13 @@
 'use strict';
 
 /**
- * 1. Kinetic Split-Iris + Elastic Card Cascade
- * Stage 1 (0ms–550ms): Monogram scan-beam & clip-path split-blade wipe
- * Stage 2 (350ms–900ms): Sequential spring card cascade
- * Failsafe: 1100ms hard unmount for Instagram / restricted in-app browsers
+ * 1. Lyric Splash + Curtain Lift Reveal
+ * Progress line: 0ms–850ms
+ * Exit wipe: 850ms–1350ms (translateY(-100%))
+ * Failsafe: 1500ms hard unmount & scroll unlock for in-app browsers
  */
-function setupKineticOpening() {
-  const iris = document.getElementById('kinetic-iris');
+function setupLyricSplash() {
+  const splash = document.getElementById('lyric-splash');
   const body = document.body;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -27,38 +27,37 @@ function setupKineticOpening() {
 
   if (reducedMotion) {
     revealCards();
-    if (iris) {
-      iris.classList.add('is-unmounted');
+    if (splash) {
+      splash.classList.add('is-unmounted');
+      splash.style.display = 'none';
     }
     return;
   }
 
-  // Stage 1: Trigger split-blade wipe shortly after initial paint
-  window.requestAnimationFrame(() => {
-    window.setTimeout(() => {
-      if (iris) {
-        iris.classList.add('is-wiping');
-      }
-    }, 120);
-  });
-
-  // Stage 2: Begin elastic card cascade as the iris parts
-  window.setTimeout(revealCards, 350);
-
-  // Unmount iris after wipe finishes
+  // Begin vertical curtain lift at 850ms
   window.setTimeout(() => {
-    if (iris) {
-      iris.classList.add('is-unmounted');
+    if (splash) {
+      splash.classList.add('is-exiting');
     }
-  }, 700);
+    revealCards();
+  }, 850);
 
-  // Critical 1100ms failsafe for stalled animations in in-app browsers
+  // Unmount splash after 500ms exit transition finishes (1350ms)
+  window.setTimeout(() => {
+    if (splash) {
+      splash.classList.add('is-unmounted');
+    }
+  }, 1360);
+
+  // Critical 1500ms failsafe for Instagram / restricted in-app browsers
   window.setTimeout(() => {
     revealCards();
-    if (iris) {
-      iris.classList.add('is-wiping', 'is-unmounted');
+    body.style.overflow = '';
+    if (splash) {
+      splash.classList.add('is-exiting', 'is-unmounted');
+      splash.style.display = 'none';
     }
-  }, 1100);
+  }, 1500);
 }
 
 /**
@@ -166,7 +165,7 @@ function setupAboutSheet() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  setupKineticOpening();
+  setupLyricSplash();
   setupSegmentedTabs();
   setupAboutSheet();
 });

@@ -110,10 +110,14 @@ svg {
   border-radius: var(--radius-card);
 }
 
+body.is-loading {
+  overflow: hidden;
+}
+
 /* ==========================================================
-   STAGE 1: KINETIC SPLIT-IRIS OPENING OVERLAY
+   OPENING TRANSITION: LYRIC SPLASH + CURTAIN LIFT
    ========================================================== */
-.kinetic-iris {
+.lyric-splash {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -121,81 +125,95 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.55s var(--ease-iris);
-  will-change: clip-path;
+  padding: 1.5rem;
+  transform: translateY(0);
+  transition: transform 0.5s var(--ease-iris);
+  will-change: transform;
 }
 
-.iris-monogram-wrap {
+.splash-content {
+  width: 100%;
+  max-width: 340px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
+  text-align: center;
+  gap: 0.75rem;
   transition: opacity 0.25s ease, transform 0.35s var(--ease-iris);
 }
 
-.iris-monogram {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
+.splash-lyric {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+  line-height: 1.45;
   color: var(--text-primary);
 }
 
-.iris-scan-track {
-  width: 104px;
+.splash-caption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.splash-progress-track {
+  width: 120px;
   height: 1px;
+  margin-top: 0.25rem;
   background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
-  position: relative;
 }
 
-.iris-scan-beam {
-  position: absolute;
-  inset: 0;
-  width: 42%;
-  background: linear-gradient(90deg, transparent, rgba(244, 244, 245, 0.95), transparent);
-  animation: scanBeam 0.55s ease-in-out infinite alternate;
+.splash-progress-line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--text-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashProgress 0.85s var(--ease-spring) forwards;
 }
 
-@keyframes scanBeam {
+@keyframes splashProgress {
   from {
-    transform: translateX(-40%);
+    transform: scaleX(0);
   }
   to {
-    transform: translateX(180%);
+    transform: scaleX(1);
   }
 }
 
-.kinetic-iris.is-wiping {
+.lyric-splash.is-exiting {
   pointer-events: none;
-  clip-path: inset(50% 0 50% 0);
+  transform: translateY(-100%);
 }
 
-.kinetic-iris.is-wiping .iris-monogram-wrap {
+.lyric-splash.is-exiting .splash-content {
   opacity: 0;
-  transform: scale(0.95);
+  transform: translateY(-12px);
 }
 
-.kinetic-iris.is-unmounted {
+.lyric-splash.is-unmounted {
   display: none;
 }
 
 /* ==========================================================
-   STAGE 2: ELASTIC CARD CASCADE
+   STAGGERED SPRING FADE-UP CASCADE
    ========================================================== */
 body.is-loading .cascade-card {
   opacity: 0;
-  transform: translateY(24px) scale(0.96);
+  transform: translateY(20px);
 }
 
 body.is-revealed .cascade-card {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
   transition:
-    opacity 0.55s var(--ease-spring),
-    transform 0.55s var(--ease-spring);
-  transition-delay: calc((var(--delay, 1) - 1) * 75ms);
+    opacity 0.5s var(--ease-spring),
+    transform 0.5s var(--ease-spring);
+  transition-delay: calc((var(--delay, 1) - 1) * 70ms);
 }
 
 /* Focus Accessibility */
@@ -211,7 +229,7 @@ body.is-revealed .cascade-card {
     scroll-behavior: auto;
   }
 
-  .kinetic-iris {
+  .lyric-splash {
     display: none !important;
   }
 
@@ -222,7 +240,8 @@ body.is-revealed .cascade-card {
     transition: none;
   }
 
-  .iris-scan-beam {
+  .splash-progress-line {
     animation: none;
+    transform: scaleX(1);
   }
 }
