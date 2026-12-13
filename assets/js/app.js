@@ -1,116 +1,168 @@
 /**
- * app.js — Main Application & Bento Navigation Logic
- * Ibnu Hamdun (airseen1 / ibnuwu) Portfolio
+ * app.js — Aperture Opening Transition, Segmented Tabs & About Sheet
+ * Ibnu Hamdun (airseen1 / ibnuwu)
  */
 
 'use strict';
 
-// --- Modal Controller (About & Skills Drawer) ---
-function setupInfoModal() {
-  const infoBtn = document.getElementById('nav-info-btn');
+/**
+ * 1. Aperture Shutter + Ambient Bloom Reveal
+ * Includes a 1200ms failsafe for restricted in-app browsers (e.g., Instagram).
+ */
+function setupOpeningTransition() {
+  const shutter = document.getElementById('aperture-shutter');
+  const body = document.body;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let finished = false;
+
+  const completeReveal = () => {
+    if (finished) return;
+    finished = true;
+
+    body.classList.remove('is-loading');
+    body.classList.add('is-revealed');
+
+    if (shutter) {
+      shutter.classList.add('is-opening');
+      window.setTimeout(() => {
+        shutter.classList.add('is-done');
+      }, 680);
+    }
+  };
+
+  if (reducedMotion) {
+    body.classList.remove('is-loading');
+    body.classList.add('is-revealed');
+    if (shutter) {
+      shutter.classList.add('is-done');
+    }
+    finished = true;
+    return;
+  }
+
+  // Trigger aperture reveal right after initial paint
+  window.requestAnimationFrame(() => {
+    window.setTimeout(completeReveal, 140);
+  });
+
+  // Critical failsafe: forcefully clear shutter even if load events stall
+  window.setTimeout(() => {
+    body.classList.remove('is-loading');
+    body.classList.add('is-revealed');
+    if (shutter) {
+      shutter.classList.add('is-opening', 'is-done');
+    }
+    finished = true;
+  }, 1200);
+}
+
+/**
+ * 2. Segmented Pill Navigation (Projects / Creative / Blog)
+ */
+function setupSegmentedTabs() {
+  const tabButtons = document.querySelectorAll('.segmented-tab[data-tab]');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  const viewProjectsBtn = document.getElementById('hero-view-projects');
+  const tabsSection = document.getElementById('workspace-tabs');
+
+  if (!tabButtons.length || !tabPanels.length) return;
+
+  const activateTab = (tabName) => {
+    tabButtons.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-tab') === tabName;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    tabPanels.forEach((panel) => {
+      const isMatch = panel.id === `panel-${tabName}`;
+      panel.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+    });
+  };
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.getAttribute('data-tab');
+      if (targetTab) {
+        activateTab(targetTab);
+      }
+    });
+  });
+
+  if (viewProjectsBtn) {
+    viewProjectsBtn.addEventListener('click', (e) => {
+      activateTab('projects');
+      if (tabsSection) {
+        e.preventDefault();
+        tabsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+}
+
+/**
+ * 3. Skull Modal / Bottom Sheet (About & Tools)
+ */
+function setupAboutSheet() {
+  const triggerBtn = document.getElementById('about-trigger-btn');
   const modal = document.getElementById('about-modal');
-  const closeBtn = document.getElementById('about-close');
+  const closeBtn = document.getElementById('about-close-btn');
 
   if (!modal) return;
 
-  const openModal = () => {
-    modal.classList.remove('modal-hidden');
+  const openSheet = () => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    if (triggerBtn) {
+      triggerBtn.setAttribute('aria-expanded', 'true');
+    }
     document.body.style.overflow = 'hidden';
   };
 
-  const closeModal = () => {
-    modal.classList.add('modal-hidden');
+  const closeSheet = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (triggerBtn) {
+      triggerBtn.setAttribute('aria-expanded', 'false');
+    }
     document.body.style.overflow = '';
   };
 
-  if (infoBtn) {
-    infoBtn.addEventListener('click', (e) => {
+  if (triggerBtn) {
+    triggerBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      openModal();
+      openSheet();
     });
   }
 
   if (closeBtn) {
     closeBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      closeModal();
+      closeSheet();
     });
   }
 
-  // Click on backdrop overlay outside container to close
   modal.addEventListener('click', (e) => {
     if (e.target === modal) {
-      closeModal();
+      closeSheet();
     }
   });
 
-  // Close on Escape key
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.classList.contains('modal-hidden')) {
-      closeModal();
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeSheet();
     }
   });
 }
 
-// --- Smooth Navigation with Sticky Nav Offset ---
-function setupSmoothNavigation() {
-  const navLinks = document.querySelectorAll('a[href^="#"]');
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('href');
-      if (!targetId || targetId === '#') return;
-
-      const targetEl = document.querySelector(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        const navOffset = 76; // Accommodate floating pill nav
-        const elementPosition = targetEl.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-}
-
-// --- Ambient Background Glow ---
-function setupAmbientGlow() {
-  // Only enable on fine pointer devices (desktop/mouse)
-  if (window.matchMedia('(pointer: fine)').matches) {
-    const glow = document.createElement('div');
-    glow.className = 'cursor-glow';
-    glow.style.cssText = `
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(155, 109, 255, 0.07) 0%, rgba(155, 109, 255, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-      transform: translate3d(-200px, -200px, 0);
-      transition: opacity 0.3s ease;
-    `;
-    document.body.appendChild(glow);
-
-    let rafId = null;
-    document.addEventListener('mousemove', (e) => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        glow.style.transform = `translate3d(${e.clientX - 200}px, ${e.clientY - 200}px, 0)`;
-      });
-    }, { passive: true });
-  }
-}
-
-// --- Initialize App ---
 document.addEventListener('DOMContentLoaded', () => {
-  setupInfoModal();
-  setupSmoothNavigation();
-  setupAmbientGlow();
+  setupOpeningTransition();
+  setupSegmentedTabs();
+  setupAboutSheet();
 });
