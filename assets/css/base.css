@@ -131,7 +131,25 @@ body.is-loading {
   user-select: none;
   -webkit-user-select: none;
   overflow: hidden;
-  will-change: transform;
+  will-change: transform, opacity;
+}
+
+.curtain-horizon-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(167, 139, 250, 0.55),
+    rgba(244, 114, 182, 0.45),
+    transparent
+  );
+  opacity: 0.45;
+  will-change: opacity;
 }
 
 .curtain-glow {
@@ -245,20 +263,27 @@ body.is-loading {
 }
 
 /* ==========================================================
-   STAGGERED SPRING FADE-UP CASCADE
+   UNIQUE 3D SPATIAL CARD CASCADE (60FPS GPU-ONLY)
    ========================================================== */
 body.is-loading .cascade-card {
   opacity: 0;
-  transform: translateY(22px) scale(0.97);
+  transform: perspective(900px) translate3d(0, 34px, -20px) rotateX(4.5deg) scale(0.96);
+  transform-origin: top center;
+  will-change: transform, opacity;
 }
 
 body.is-revealed .cascade-card {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  transform-origin: top center;
   transition:
-    opacity 0.55s var(--ease-spring),
-    transform 0.55s var(--ease-spring);
-  transition-delay: calc((var(--delay, 1) - 1) * 70ms);
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease-out;
+  transition-delay: calc((var(--delay, 1) - 1) * 65ms);
+}
+
+body.is-settled .cascade-card {
+  will-change: auto;
 }
 
 /* Focus Accessibility */

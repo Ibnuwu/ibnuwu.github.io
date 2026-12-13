@@ -6,20 +6,21 @@
 'use strict';
 
 /**
- * 1. Interactive Swipe-Up Opening Curtain
- * 1:1 pointer/touch drag physics, parallax lyric motion,
- * 95px threshold + velocity flick, rubber-band snap, and desktop fallbacks.
+ * 1. Luminous Curtain Lift + 3D Spatial Card Cascade (60fps GPU-only)
+ * 1:1 pointer/touch drag physics, parallax lyric motion, horizon glow,
+ * 85px threshold + velocity flick, rubber-band snap, and desktop fallbacks.
  */
 function setupSwipeCurtain() {
   const curtain = document.getElementById('intro-curtain');
   const lyric = document.getElementById('curtain-lyric');
   const swipeTrigger = document.getElementById('swipe-trigger');
+  const horizonEdge = document.getElementById('curtain-horizon-edge');
   const body = document.body;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!curtain) {
     body.classList.remove('is-loading');
-    body.classList.add('is-revealed');
+    body.classList.add('is-revealed', 'is-settled');
     return;
   }
 
@@ -35,37 +36,57 @@ function setupSwipeCurtain() {
     isUnlocked = true;
     isDragging = false;
 
-    body.classList.remove('is-loading');
-    body.classList.add('is-revealed');
+    curtain.style.pointerEvents = 'none';
     body.style.overflow = '';
 
     if (reducedMotion) {
       curtain.style.display = 'none';
+      body.classList.remove('is-loading');
+      body.classList.add('is-revealed', 'is-settled');
       return;
     }
 
-    curtain.style.pointerEvents = 'none';
-    curtain.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
-    curtain.style.transform = 'translateY(-105%)';
+    curtain.style.transition =
+      'transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+    curtain.style.transform = 'translate3d(0, -102%, 0) scale(0.97)';
+    curtain.style.opacity = '0';
 
+    // Overlap 3D spatial card cascade 120ms after curtain lift starts
+    window.setTimeout(() => {
+      body.classList.remove('is-loading');
+      body.classList.add('is-revealed');
+    }, 120);
+
+    // Unmount curtain after 750ms
     window.setTimeout(() => {
       curtain.style.display = 'none';
-    }, 560);
+      curtain.style.willChange = 'auto';
+    }, 750);
+
+    // Clear will-change on cards after animations settle (1100ms)
+    window.setTimeout(() => {
+      body.classList.add('is-settled');
+    }, 1100);
   };
 
   const resetCurtain = () => {
     curtain.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
-    curtain.style.transform = 'translateY(0)';
+    curtain.style.transform = 'translate3d(0, 0, 0)';
 
     if (lyric) {
       lyric.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease';
-      lyric.style.transform = 'translateY(0) scale(1)';
+      lyric.style.transform = 'translate3d(0, 0, 0) scale(1)';
       lyric.style.opacity = '1';
     }
 
     if (swipeTrigger) {
       swipeTrigger.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
       swipeTrigger.style.transform = 'scale(1)';
+    }
+
+    if (horizonEdge) {
+      horizonEdge.style.transition = 'opacity 0.4s ease';
+      horizonEdge.style.opacity = '0.45';
     }
   };
 
@@ -83,18 +104,24 @@ function setupSwipeCurtain() {
     currentDeltaY = rawDelta < 0 ? rawDelta : 0;
 
     curtain.style.transition = 'none';
-    curtain.style.transform = `translateY(${currentDeltaY}px)`;
+    curtain.style.transform = `translate3d(0, ${currentDeltaY}px, 0)`;
+
+    const progress = Math.min(1, Math.abs(currentDeltaY) / 85);
 
     if (lyric) {
       lyric.style.transition = 'none';
-      lyric.style.transform = `translateY(${currentDeltaY * 0.25}px) scale(${1 + currentDeltaY * 0.0003})`;
+      lyric.style.transform = `translate3d(0, ${currentDeltaY * 0.25}px, 0) scale(${1 + currentDeltaY * 0.0003})`;
       lyric.style.opacity = String(Math.max(0, 1 + currentDeltaY / 260));
     }
 
     if (swipeTrigger) {
-      const progress = Math.min(1, Math.abs(currentDeltaY) / 95);
       swipeTrigger.style.transition = 'none';
       swipeTrigger.style.transform = `scale(${1 + progress * 0.08})`;
+    }
+
+    if (horizonEdge) {
+      horizonEdge.style.transition = 'none';
+      horizonEdge.style.opacity = String(0.45 + progress * 0.55);
     }
   };
 
@@ -105,7 +132,7 @@ function setupSwipeCurtain() {
     const elapsed = Math.max(1, performance.now() - startTime);
     const velocity = currentDeltaY / elapsed;
 
-    if (currentDeltaY < -95 || (currentDeltaY < -25 && velocity < -0.45)) {
+    if (currentDeltaY < -85 || (currentDeltaY < -25 && velocity < -0.45)) {
       unlockPortfolio();
     } else {
       resetCurtain();
