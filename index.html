@@ -38,15 +38,27 @@
 <body class="is-loading">
 
   <!-- ==========================================================
-       OPENING TRANSITION: LYRIC SPLASH + CURTAIN LIFT
+       INTERACTIVE SWIPE-UP OPENING CURTAIN
        ========================================================== -->
-  <div class="lyric-splash" id="lyric-splash" aria-hidden="true">
-    <div class="splash-content">
-      <p class="splash-lyric">&ldquo;I got Loyalty, got royalty inside my DNA.&rdquo;</p>
-      <span class="splash-caption">&mdash; Kendrick Lamar</span>
-      <div class="splash-progress-track">
-        <span class="splash-progress-line"></span>
-      </div>
+  <div class="intro-curtain" id="intro-curtain" role="region" aria-label="Welcome screen">
+    <div class="curtain-glow" aria-hidden="true"></div>
+
+    <div class="curtain-top-tag">@AIRSEEN1 // PORTFOLIO</div>
+
+    <div class="curtain-lyric" id="curtain-lyric">
+      <p class="curtain-lyric-text">&ldquo;I got Loyalty, got royalty inside my DNA.&rdquo;</p>
+      <p class="curtain-lyric-caption">&mdash; Kendrick Lamar</p>
+    </div>
+
+    <div class="curtain-bottom-controls">
+      <button type="button" class="swipe-trigger" id="swipe-trigger" aria-label="Swipe up or click to enter portfolio">
+        <svg class="swipe-chevrons" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="17 11 12 6 7 11" />
+          <polyline points="17 18 12 13 7 18" />
+        </svg>
+        <span class="swipe-label">SWIPE UP TO ENTER</span>
+      </button>
+      <div class="curtain-drag-handle" aria-hidden="true"></div>
     </div>
   </div>
 

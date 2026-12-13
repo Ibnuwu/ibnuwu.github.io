@@ -6,58 +6,170 @@
 'use strict';
 
 /**
- * 1. Lyric Splash + Curtain Lift Reveal
- * Progress line: 0ms–850ms
- * Exit wipe: 850ms–1350ms (translateY(-100%))
- * Failsafe: 1500ms hard unmount & scroll unlock for in-app browsers
+ * 1. Interactive Swipe-Up Opening Curtain
+ * 1:1 pointer/touch drag physics, parallax lyric motion,
+ * 95px threshold + velocity flick, rubber-band snap, and desktop fallbacks.
  */
-function setupLyricSplash() {
-  const splash = document.getElementById('lyric-splash');
+function setupSwipeCurtain() {
+  const curtain = document.getElementById('intro-curtain');
+  const lyric = document.getElementById('curtain-lyric');
+  const swipeTrigger = document.getElementById('swipe-trigger');
   const body = document.body;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let revealed = false;
-
-  const revealCards = () => {
-    if (revealed) return;
-    revealed = true;
+  if (!curtain) {
     body.classList.remove('is-loading');
     body.classList.add('is-revealed');
-  };
-
-  if (reducedMotion) {
-    revealCards();
-    if (splash) {
-      splash.classList.add('is-unmounted');
-      splash.style.display = 'none';
-    }
     return;
   }
 
-  // Begin vertical curtain lift at 850ms
-  window.setTimeout(() => {
-    if (splash) {
-      splash.classList.add('is-exiting');
-    }
-    revealCards();
-  }, 850);
+  let isUnlocked = false;
+  let isDragging = false;
+  let startY = 0;
+  let startTime = 0;
+  let currentDeltaY = 0;
+  let activePointerId = null;
 
-  // Unmount splash after 500ms exit transition finishes (1350ms)
-  window.setTimeout(() => {
-    if (splash) {
-      splash.classList.add('is-unmounted');
-    }
-  }, 1360);
+  const unlockPortfolio = () => {
+    if (isUnlocked) return;
+    isUnlocked = true;
+    isDragging = false;
 
-  // Critical 1500ms failsafe for Instagram / restricted in-app browsers
-  window.setTimeout(() => {
-    revealCards();
+    body.classList.remove('is-loading');
+    body.classList.add('is-revealed');
     body.style.overflow = '';
-    if (splash) {
-      splash.classList.add('is-exiting', 'is-unmounted');
-      splash.style.display = 'none';
+
+    if (reducedMotion) {
+      curtain.style.display = 'none';
+      return;
     }
-  }, 1500);
+
+    curtain.style.pointerEvents = 'none';
+    curtain.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+    curtain.style.transform = 'translateY(-105%)';
+
+    window.setTimeout(() => {
+      curtain.style.display = 'none';
+    }, 560);
+  };
+
+  const resetCurtain = () => {
+    curtain.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    curtain.style.transform = 'translateY(0)';
+
+    if (lyric) {
+      lyric.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease';
+      lyric.style.transform = 'translateY(0) scale(1)';
+      lyric.style.opacity = '1';
+    }
+
+    if (swipeTrigger) {
+      swipeTrigger.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      swipeTrigger.style.transform = 'scale(1)';
+    }
+  };
+
+  const onDragStart = (clientY) => {
+    if (isUnlocked || reducedMotion) return;
+    isDragging = true;
+    startY = clientY;
+    startTime = performance.now();
+    currentDeltaY = 0;
+  };
+
+  const onDragMove = (clientY) => {
+    if (!isDragging || isUnlocked) return;
+    const rawDelta = clientY - startY;
+    currentDeltaY = rawDelta < 0 ? rawDelta : 0;
+
+    curtain.style.transition = 'none';
+    curtain.style.transform = `translateY(${currentDeltaY}px)`;
+
+    if (lyric) {
+      lyric.style.transition = 'none';
+      lyric.style.transform = `translateY(${currentDeltaY * 0.25}px) scale(${1 + currentDeltaY * 0.0003})`;
+      lyric.style.opacity = String(Math.max(0, 1 + currentDeltaY / 260));
+    }
+
+    if (swipeTrigger) {
+      const progress = Math.min(1, Math.abs(currentDeltaY) / 95);
+      swipeTrigger.style.transition = 'none';
+      swipeTrigger.style.transform = `scale(${1 + progress * 0.08})`;
+    }
+  };
+
+  const onDragEnd = () => {
+    if (!isDragging || isUnlocked) return;
+    isDragging = false;
+
+    const elapsed = Math.max(1, performance.now() - startTime);
+    const velocity = currentDeltaY / elapsed;
+
+    if (currentDeltaY < -95 || (currentDeltaY < -25 && velocity < -0.45)) {
+      unlockPortfolio();
+    } else {
+      resetCurtain();
+    }
+  };
+
+  if (window.PointerEvent) {
+    curtain.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      activePointerId = e.pointerId;
+      onDragStart(e.clientY);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging || e.pointerId !== activePointerId) return;
+      onDragMove(e.clientY);
+    });
+
+    const handlePointerUp = (e) => {
+      if (!isDragging || e.pointerId !== activePointerId) return;
+      activePointerId = null;
+      onDragEnd();
+    };
+
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
+  } else {
+    curtain.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        onDragStart(e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    curtain.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length === 0) return;
+      e.preventDefault();
+      onDragMove(e.touches[0].clientY);
+    }, { passive: false });
+
+    curtain.addEventListener('touchend', onDragEnd, { passive: true });
+    curtain.addEventListener('touchcancel', onDragEnd, { passive: true });
+  }
+
+  // Desktop & Accessibility Fallbacks
+  if (swipeTrigger) {
+    swipeTrigger.addEventListener('click', () => {
+      if (Math.abs(currentDeltaY) < 8) {
+        unlockPortfolio();
+      }
+    });
+  }
+
+  curtain.addEventListener('wheel', (e) => {
+    if (!isUnlocked && e.deltaY > 25) {
+      unlockPortfolio();
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (!isUnlocked && (e.key === 'ArrowUp' || e.key === ' ' || e.key === 'Enter')) {
+      e.preventDefault();
+      unlockPortfolio();
+    }
+  });
 }
 
 /**
@@ -165,7 +277,7 @@ function setupAboutSheet() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  setupLyricSplash();
+  setupSwipeCurtain();
   setupSegmentedTabs();
   setupAboutSheet();
 });
