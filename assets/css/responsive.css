@@ -9,6 +9,10 @@
     padding: 0;
   }
 
+  .social-dock-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
   .sheet-backdrop {
     align-items: center;
     padding: 1rem;

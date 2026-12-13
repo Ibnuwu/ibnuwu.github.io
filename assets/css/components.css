@@ -42,13 +42,16 @@
 }
 
 .header-info-trigger {
-  height: 38px;
-  padding: 0 0.75rem;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
   color: var(--text-primary);
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
@@ -62,17 +65,9 @@
 }
 
 .header-info-trigger svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-}
-
-.header-info-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
 }
 
 /* --- 2. Ultra-Clean Hero Card --- */
@@ -155,7 +150,7 @@
   transform: scale(0.97);
 }
 
-/* --- 3. Social Icon Dock (4-Column Grid, Zero Clipping on 360px) --- */
+/* --- 3. Social Icon Dock (6-Icon Grid: 3x2 mobile, 6x1 desktop) --- */
 .social-dock-card {
   padding: 0.85rem;
   border-radius: var(--radius-dock);
@@ -163,13 +158,15 @@
 
 .social-dock-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.65rem;
 }
 
 .social-dock-btn {
   width: 100%;
+  min-width: 0;
   height: 50px;
+  padding: 0 0.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -178,6 +175,14 @@
   border: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--text-secondary);
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.dock-text-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #e4e4e7;
+  white-space: nowrap;
 }
 
 .social-dock-btn:hover {
