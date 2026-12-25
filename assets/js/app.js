@@ -6,16 +6,61 @@
 'use strict';
 
 /**
- * 1. Luminous Curtain Lift + 3D Spatial Card Cascade (60fps GPU-only)
- * 1:1 pointer/touch drag physics, parallax lyric motion, horizon glow,
- * 85px threshold + velocity flick, rubber-band snap, and desktop fallbacks.
+ * 1. Cinematic Text Scramble + Dissolve Unlock Curtain
+ * Runs a 1200ms left-to-right scramble on #scramble-lyric,
+ * supports 65px upward swipe, click, wheel, and keyboard unlock.
  */
+function setupLyricScramble() {
+  const targetEl = document.getElementById('scramble-lyric');
+  if (!targetEl) return;
+
+  const targetText = '"I got Loyalty, got royalty inside my DNA."';
+  const chars = '$#@%&*+?!XZ[]{}/<>_-';
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reducedMotion) {
+    targetEl.textContent = targetText;
+    return;
+  }
+
+  const duration = 1200;
+  const startTime = performance.now();
+
+  const tick = (now) => {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / duration);
+    // Organic ease-out progression
+    const eased = 1 - Math.pow(1 - progress, 2.2);
+    const revealedCount = Math.floor(eased * targetText.length);
+
+    let output = '';
+    for (let i = 0; i < targetText.length; i += 1) {
+      const ch = targetText[i];
+      if (ch === ' ') {
+        output += ' ';
+      } else if (i < revealedCount) {
+        output += ch;
+      } else {
+        output += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+
+    targetEl.textContent = output;
+
+    if (progress < 1) {
+      window.requestAnimationFrame(tick);
+    } else {
+      targetEl.textContent = targetText;
+    }
+  };
+
+  window.requestAnimationFrame(tick);
+}
+
 function setupSwipeCurtain() {
   const curtain = document.getElementById('intro-curtain');
   const lyric = document.getElementById('curtain-lyric');
   const swipeTrigger = document.getElementById('swipe-trigger');
-  const horizonEdge = document.getElementById('curtain-horizon-edge');
-  const tensionFill = document.getElementById('curtain-tension-fill');
   const curtainGlow = curtain ? curtain.querySelector('.curtain-glow') : null;
   const body = document.body;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,58 +93,38 @@ function setupSwipeCurtain() {
       return;
     }
 
-    if (tensionFill) {
-      tensionFill.style.transition = 'transform 0.28s ease-out';
-      tensionFill.style.transform = 'scaleX(1)';
-    }
-
-    curtain.style.transformOrigin = 'center top';
     curtain.style.transition =
-      'transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1)';
-    curtain.style.transform = 'perspective(900px) translate3d(0, -104%, 0) rotateX(6deg) scale(0.96)';
+      'transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease-out';
+    curtain.style.transform = 'translate3d(0, -35px, 0) scale(1.03)';
     curtain.style.opacity = '0';
+    curtain.style.filter = 'blur(15px)';
 
-    // Overlap 3D spatial card cascade with lifting curtain
-    window.setTimeout(() => {
+    // Start staggered homepage reveal smoothly
+    window.requestAnimationFrame(() => {
       body.classList.remove('is-loading');
       body.classList.add('is-revealed');
-    }, 90);
+    });
 
-    // Unmount curtain at 720ms
+    // Unmount curtain after 900ms
     window.setTimeout(() => {
       curtain.style.display = 'none';
       curtain.style.willChange = 'auto';
-    }, 720);
+    }, 900);
 
     // Clear will-change on cards after animations settle
     window.setTimeout(() => {
       body.classList.add('is-settled');
-    }, 1080);
+    }, 1220);
   };
 
   const resetCurtain = () => {
-    curtain.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    curtain.style.transition = 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)';
     curtain.style.transform = 'translate3d(0, 0, 0)';
 
     if (lyric) {
-      lyric.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease';
+      lyric.style.transition = 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease';
       lyric.style.transform = 'translate3d(0, 0, 0) scale(1)';
       lyric.style.opacity = '1';
-    }
-
-    if (swipeTrigger) {
-      swipeTrigger.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
-      swipeTrigger.style.transform = 'scale(1)';
-    }
-
-    if (horizonEdge) {
-      horizonEdge.style.transition = 'opacity 0.4s ease';
-      horizonEdge.style.opacity = '0.45';
-    }
-
-    if (tensionFill) {
-      tensionFill.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
-      tensionFill.style.transform = 'scaleX(0.14)';
     }
 
     if (curtainGlow) {
@@ -122,34 +147,19 @@ function setupSwipeCurtain() {
     currentDeltaY = rawDelta < 0 ? rawDelta : 0;
 
     curtain.style.transition = 'none';
-    curtain.style.transform = `translate3d(0, ${currentDeltaY}px, 0)`;
+    curtain.style.transform = `translate3d(0, ${currentDeltaY * 0.45}px, 0)`;
 
-    const progress = Math.min(1, Math.abs(currentDeltaY) / 85);
+    const progress = Math.min(1, Math.abs(currentDeltaY) / 65);
 
     if (lyric) {
       lyric.style.transition = 'none';
-      lyric.style.transform = `translate3d(0, ${currentDeltaY * 0.25}px, 0) scale(${1 + currentDeltaY * 0.0003})`;
-      lyric.style.opacity = String(Math.max(0, 1 + currentDeltaY / 260));
-    }
-
-    if (swipeTrigger) {
-      swipeTrigger.style.transition = 'none';
-      swipeTrigger.style.transform = `scale(${1 + progress * 0.08})`;
-    }
-
-    if (horizonEdge) {
-      horizonEdge.style.transition = 'none';
-      horizonEdge.style.opacity = String(0.45 + progress * 0.55);
-    }
-
-    if (tensionFill) {
-      tensionFill.style.transition = 'none';
-      tensionFill.style.transform = `scaleX(${0.14 + progress * 0.86})`;
+      lyric.style.transform = `translate3d(0, ${currentDeltaY * 0.2}px, 0) scale(${1 + progress * 0.02})`;
+      lyric.style.opacity = String(Math.max(0.25, 1 - progress * 0.5));
     }
 
     if (curtainGlow) {
       curtainGlow.style.transition = 'none';
-      curtainGlow.style.transform = `translate3d(0, ${currentDeltaY * 0.18}px, 0) scale(${1 + progress * 0.08})`;
+      curtainGlow.style.transform = `translate3d(0, ${currentDeltaY * 0.14}px, 0) scale(${1 + progress * 0.06})`;
     }
   };
 
@@ -160,7 +170,7 @@ function setupSwipeCurtain() {
     const elapsed = Math.max(1, performance.now() - startTime);
     const velocity = currentDeltaY / elapsed;
 
-    if (currentDeltaY < -85 || (currentDeltaY < -25 && velocity < -0.45)) {
+    if (currentDeltaY < -65 || (currentDeltaY < -20 && velocity < -0.4)) {
       unlockPortfolio();
     } else {
       resetCurtain();
@@ -338,6 +348,7 @@ function setupAboutSheet() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupLyricScramble();
   setupSwipeCurtain();
   setupSegmentedTabs();
   setupCreativeCarousel();

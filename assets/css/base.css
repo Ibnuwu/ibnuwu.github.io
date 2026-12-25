@@ -61,35 +61,35 @@ svg {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(96px);
-  opacity: 0.46;
+  filter: blur(100px);
+  opacity: 0.38;
   will-change: transform;
 }
 
 .ambient-orb-plum {
   top: -14%;
   left: -16%;
-  width: 440px;
-  height: 440px;
-  background: radial-gradient(circle, rgba(13, 148, 136, 0.42) 0%, transparent 70%);
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.2) 0%, transparent 70%);
   animation: orbDriftTeal 18s ease-in-out infinite alternate;
 }
 
 .ambient-orb-rose {
   top: 22%;
   right: -18%;
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(159, 18, 57, 0.44) 0%, transparent 70%);
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(190, 18, 60, 0.16) 0%, transparent 70%);
   animation: orbDriftCrimson 18s ease-in-out infinite alternate;
 }
 
 .ambient-orb-amber {
   bottom: -14%;
   left: 10%;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.42) 0%, transparent 70%);
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, transparent 70%);
   animation: orbDriftIndigo 18s ease-in-out infinite alternate;
 }
 
@@ -135,18 +135,13 @@ svg {
 .glass-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(24, 24, 30, 0.74) 42%,
-    rgba(255, 255, 255, 0.025) 100%
-  );
-  backdrop-filter: blur(28px) saturate(145%);
-  -webkit-backdrop-filter: blur(28px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 12px 32px rgba(0, 0, 0, 0.38);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.5);
   border-radius: var(--radius-card);
 }
 
@@ -181,13 +176,13 @@ body.is-loading {
 }
 
 /* ==========================================================
-   INTERACTIVE SWIPE-UP OPENING CURTAIN
+   CINEMATIC SCRAMBLE INTRO CURTAIN
    ========================================================== */
 .intro-curtain {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--bg-iris);
+  background: #050508;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -197,45 +192,27 @@ body.is-loading {
   user-select: none;
   -webkit-user-select: none;
   overflow: hidden;
-  will-change: transform, opacity;
-}
-
-.curtain-horizon-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(167, 139, 250, 0.55),
-    rgba(244, 114, 182, 0.45),
-    transparent
-  );
-  opacity: 0.45;
-  will-change: opacity;
+  will-change: transform, opacity, filter;
 }
 
 .curtain-glow {
   position: absolute;
-  inset: -10%;
+  inset: -12%;
   pointer-events: none;
   background:
-    radial-gradient(circle at 32% 38%, rgba(159, 18, 57, 0.24), transparent 56%),
-    radial-gradient(circle at 68% 54%, rgba(6, 182, 212, 0.2), transparent 58%);
-  filter: blur(64px);
+    radial-gradient(circle at 30% 35%, rgba(14, 116, 144, 0.15), transparent 58%),
+    radial-gradient(circle at 72% 62%, rgba(67, 56, 202, 0.15), transparent 58%);
+  filter: blur(72px);
   animation: curtainGlowDrift 14s ease-in-out infinite alternate;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 @keyframes curtainGlowDrift {
   0% {
-    transform: translate3d(-16px, 8px, 0) scale(1);
+    transform: translate3d(-14px, 8px, 0) scale(1);
   }
   100% {
-    transform: translate3d(18px, -14px, 0) scale(1.06);
+    transform: translate3d(16px, -12px, 0) scale(1.06);
   }
 }
 
@@ -243,55 +220,39 @@ body.is-loading {
   position: relative;
   z-index: 1;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   letter-spacing: 0.18em;
-  color: #71717a;
+  color: #4b5563;
   text-transform: uppercase;
 }
 
-.curtain-lyric {
+.lyric-container {
   position: relative;
   z-index: 1;
-  max-width: 340px;
   text-align: center;
+  max-width: 380px;
+  margin: 0 auto;
   will-change: transform, opacity;
 }
 
-.curtain-lyric-text {
-  font-family: var(--font-serif);
+.scramble-lyric {
+  font-family: Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.2rem, 5vw, 1.55rem);
-  line-height: 1.45;
-  color: #f4f4f5;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  min-height: 4.5rem;
+  letter-spacing: 0.02em;
 }
 
-.curtain-lyric-caption {
-  margin-top: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
+.lyric-author {
+  font-size: 0.65rem;
   text-transform: uppercase;
-  color: #71717a;
-}
-
-.curtain-tension-track {
-  width: 124px;
-  height: 2px;
-  margin: 1.15rem auto 0;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-.curtain-tension-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(6, 182, 212, 0.85), rgba(244, 244, 245, 0.95));
-  transform-origin: left center;
-  transform: scaleX(0.14);
-  will-change: transform;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 1rem;
+  font-weight: 500;
 }
 
 .curtain-bottom-controls {
@@ -300,81 +261,64 @@ body.is-loading {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
 }
 
 .swipe-trigger {
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  cursor: grab;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.55rem 1.1rem;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  animation: subtleFloat 2.6s ease-in-out infinite;
   will-change: transform;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .swipe-trigger:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
-.swipe-trigger:active {
-  cursor: grabbing;
-}
-
-.swipe-chevrons {
-  color: #d4d4d8;
-  animation: floatUp 1.6s ease-in-out infinite;
-}
-
-@keyframes floatUp {
+@keyframes subtleFloat {
   0%,
   100% {
-    transform: translateY(2px);
-    opacity: 0.65;
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-3px);
-    opacity: 1;
+    transform: translate3d(0, -3px, 0);
   }
-}
-
-.swipe-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  color: #d4d4d8;
-}
-
-.curtain-drag-handle {
-  width: 36px;
-  height: 4px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.35);
 }
 
 /* ==========================================================
-   UNIQUE 3D SPATIAL CARD CASCADE (60FPS GPU-ONLY)
+   CINEMATIC HOMEPAGE REVEAL (STAGGERED BENTO CASCADE)
    ========================================================== */
 body.is-loading .cascade-card {
   opacity: 0;
-  transform: perspective(900px) translate3d(0, 32px, -30px) rotateX(4deg) scale(0.95);
-  transform-origin: top center;
-  will-change: transform, opacity;
+  transform: perspective(1000px) translate3d(0, 24px, -15px) scale(0.97);
+  filter: blur(8px);
+  will-change: transform, opacity, filter;
 }
 
 body.is-revealed .cascade-card {
   opacity: 1;
-  transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
-  transform-origin: top center;
+  transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
   transition:
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.58s ease-out;
-  transition-delay: calc((var(--delay, 1) - 1) * 60ms);
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(20ms + (var(--delay, 1) - 1) * 50ms);
 }
 
 body.is-settled .cascade-card {
@@ -396,7 +340,7 @@ body.is-settled .cascade-card {
 
   .ambient-orb,
   .curtain-glow,
-  .swipe-chevrons {
+  .swipe-trigger {
     animation: none;
   }
 
@@ -408,6 +352,7 @@ body.is-settled .cascade-card {
   body.is-revealed .cascade-card {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }

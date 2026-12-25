@@ -45,34 +45,26 @@
 <body class="is-loading">
 
   <!-- ==========================================================
-       INTERACTIVE SWIPE-UP OPENING CURTAIN
+       CINEMATIC SCRAMBLE INTRO CURTAIN
        ========================================================== -->
   <div class="intro-curtain" id="intro-curtain" role="region" aria-label="Welcome screen">
     <div class="curtain-glow" aria-hidden="true"></div>
 
     <div class="curtain-top-tag">@AIRSEEN1 // PORTFOLIO</div>
 
-    <div class="curtain-lyric" id="curtain-lyric">
-      <p class="curtain-lyric-text">&ldquo;I got Loyalty, got royalty inside my DNA.&rdquo;</p>
-      <p class="curtain-lyric-caption">&mdash; Kendrick Lamar</p>
-      <div class="curtain-tension-track" aria-hidden="true">
-        <span class="curtain-tension-fill" id="curtain-tension-fill"></span>
-      </div>
+    <div class="lyric-container" id="curtain-lyric">
+      <h2 id="scramble-lyric" class="scramble-lyric"></h2>
+      <p class="lyric-author">&mdash; KENDRICK LAMAR</p>
     </div>
 
     <div class="curtain-bottom-controls">
-      <button type="button" class="swipe-trigger" id="swipe-trigger" aria-label="Swipe up or click to enter portfolio">
-        <svg class="swipe-chevrons" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"
-          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          aria-hidden="true">
-          <polyline points="17 11 12 6 7 11" />
-          <polyline points="17 18 12 13 7 18" />
+      <button type="button" id="swipe-trigger" class="swipe-trigger" aria-label="Swipe up or click to enter portfolio">
+        <span>SWIPE UP OR CLICK TO ENTER</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" style="opacity: 0.7;">
+          <path d="M1 7L5 3L9 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span class="swipe-label">SWIPE UP TO ENTER</span>
       </button>
-      <div class="curtain-drag-handle" aria-hidden="true"></div>
     </div>
-    <div class="curtain-horizon-edge" id="curtain-horizon-edge" aria-hidden="true"></div>
   </div>
 
   <!-- Fixed Ambient Radial Mesh Glows -->
@@ -176,10 +168,10 @@
         <!-- 5. Letterboxd -->
         <a href="https://letterboxd.com/Ibnduch/" target="_blank" rel="noopener noreferrer" class="social-dock-btn"
           aria-label="Letterboxd" title="Letterboxd">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-            <circle cx="6.5" cy="12" r="4.2" fill-opacity="0.45" />
-            <circle cx="12" cy="12" r="4.2" fill-opacity="0.72" />
-            <circle cx="17.5" cy="12" r="4.2" fill-opacity="1" />
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <circle cx="6.5" cy="12" r="4" fill="currentColor" fill-opacity="0.45" />
+            <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.72" />
+            <circle cx="17.5" cy="12" r="4" fill="currentColor" fill-opacity="1" />
           </svg>
         </a>
 
