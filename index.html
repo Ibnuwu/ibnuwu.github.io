@@ -55,6 +55,9 @@
     <div class="curtain-lyric" id="curtain-lyric">
       <p class="curtain-lyric-text">&ldquo;I got Loyalty, got royalty inside my DNA.&rdquo;</p>
       <p class="curtain-lyric-caption">&mdash; Kendrick Lamar</p>
+      <div class="curtain-tension-track" aria-hidden="true">
+        <span class="curtain-tension-fill" id="curtain-tension-fill"></span>
+      </div>
     </div>
 
     <div class="curtain-bottom-controls">
@@ -173,7 +176,11 @@
         <!-- 5. Letterboxd -->
         <a href="https://letterboxd.com/Ibnduch/" target="_blank" rel="noopener noreferrer" class="social-dock-btn"
           aria-label="Letterboxd" title="Letterboxd">
-          <span class="dock-text-badge">Letterboxd</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <circle cx="6.5" cy="12" r="4.2" fill-opacity="0.45" />
+            <circle cx="12" cy="12" r="4.2" fill-opacity="0.72" />
+            <circle cx="17.5" cy="12" r="4.2" fill-opacity="1" />
+          </svg>
         </a>
 
         <!-- 6. MyAnimeList -->
@@ -387,59 +394,166 @@
       </div>
 
       <!-- TAB 2: CREATIVE -->
+      <!-- TAB 2: CREATIVE (3D CONCAVE PANORAMIC CAROUSEL) -->
       <div class="tab-panel" id="panel-creative" role="tabpanel" aria-labelledby="tab-btn-creative" hidden>
-        <div class="creative-grid">
-          <article class="glass-card creative-slot">
-            <div class="creative-thumb placeholder-mesh-violet">
-              <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
-            </div>
-            <p class="creative-caption">Artwork 01</p>
-          </article>
+        <div class="creative-stage" id="creative-stage">
+          <div class="creative-grain" aria-hidden="true"></div>
+          <div class="creative-vignette-top" aria-hidden="true"></div>
+          <div class="creative-vignette-bottom" aria-hidden="true"></div>
 
-          <article class="glass-card creative-slot">
-            <div class="creative-thumb placeholder-mesh-rose">
-              <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
-            </div>
-            <p class="creative-caption">Artwork 02</p>
-          </article>
+          <button type="button" class="carousel-nav-btn carousel-nav-prev" id="carousel-prev-btn" aria-label="Previous artwork">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
 
-          <article class="glass-card creative-slot">
-            <div class="creative-thumb placeholder-mesh-warm">
-              <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
-            </div>
-            <p class="creative-caption">Artwork 03</p>
-          </article>
+          <div class="creative-carousel" id="creative-carousel" aria-label="Creative works carousel">
+            <!-- Slide 1 -->
+            <article class="creative-slide glass-card">
+              <div class="creative-thumb creative-mood-1">
+                <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="m21 15-5-5L5 21" />
+                </svg>
+                <img
+                  src="assets/creative/art-01.png"
+                  alt="Artwork 01"
+                  class="creative-slide-img"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='assets/creative/art-01.jpg';}else{this.style.display='none';}"
+                />
+              </div>
+              <div class="creative-slide-meta">
+                <span class="creative-caption">Artwork 01</span>
+                <span class="creative-index">01 / 04</span>
+              </div>
+            </article>
 
-          <article class="glass-card creative-slot">
-            <div class="creative-thumb placeholder-mesh-slate">
-              <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
-            </div>
-            <p class="creative-caption">Artwork 04</p>
-          </article>
+            <!-- Slide 2 -->
+            <article class="creative-slide glass-card">
+              <div class="creative-thumb creative-mood-2">
+                <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="m21 15-5-5L5 21" />
+                </svg>
+                <img
+                  src="assets/creative/art-02.png"
+                  alt="Artwork 02"
+                  class="creative-slide-img"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='assets/creative/art-02.jpg';}else{this.style.display='none';}"
+                />
+              </div>
+              <div class="creative-slide-meta">
+                <span class="creative-caption">Artwork 02</span>
+                <span class="creative-index">02 / 04</span>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="creative-slide glass-card">
+              <div class="creative-thumb creative-mood-3">
+                <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="m21 15-5-5L5 21" />
+                </svg>
+                <img
+                  src="assets/creative/art-03.png"
+                  alt="Artwork 03"
+                  class="creative-slide-img"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='assets/creative/art-03.jpg';}else{this.style.display='none';}"
+                />
+              </div>
+              <div class="creative-slide-meta">
+                <span class="creative-caption">Artwork 03</span>
+                <span class="creative-index">03 / 04</span>
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="creative-slide glass-card">
+              <div class="creative-thumb creative-mood-4">
+                <svg class="creative-slot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="m21 15-5-5L5 21" />
+                </svg>
+                <img
+                  src="assets/creative/art-04.png"
+                  alt="Artwork 04"
+                  class="creative-slide-img"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='assets/creative/art-04.jpg';}else{this.style.display='none';}"
+                />
+              </div>
+              <div class="creative-slide-meta">
+                <span class="creative-caption">Artwork 04</span>
+                <span class="creative-index">04 / 04</span>
+              </div>
+            </article>
+
+            <!-- Slide 5: Instagram End Card -->
+            <article class="creative-slide glass-card creative-end-slide">
+              <div class="creative-thumb creative-end-inner">
+                <div class="creative-end-icon-wrap">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </div>
+                <h3 class="creative-end-title">See More Works</h3>
+                <p class="creative-end-handle">@airseen1</p>
+                <a href="https://www.instagram.com/airseen1" target="_blank" rel="noopener noreferrer"
+                  class="creative-end-cta">
+                  <span>Open Instagram</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </a>
+              </div>
+              <div class="creative-slide-meta">
+                <span class="creative-caption">Archive</span>
+                <span class="creative-index">Instagram</span>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="carousel-nav-btn carousel-nav-next" id="carousel-next-btn" aria-label="Next artwork">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <div class="carousel-dots" id="carousel-dots" aria-label="Carousel pagination">
+            <button type="button" class="carousel-dot is-active" aria-label="Go to slide 1" data-slide="0"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 2" data-slide="1"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 3" data-slide="2"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 4" data-slide="3"></button>
+            <button type="button" class="carousel-dot" aria-label="Go to slide 5" data-slide="4"></button>
+          </div>
         </div>
       </div>
 

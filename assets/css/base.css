@@ -49,7 +49,7 @@ svg {
   max-width: 100%;
 }
 
-/* --- Fixed Ambient Radial Mesh Glows --- */
+/* --- Drifting Mesh Orbs (GPU-only) --- */
 .ambient-mesh {
   position: fixed;
   inset: 0;
@@ -61,32 +61,63 @@ svg {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(48px);
+  filter: blur(96px);
+  opacity: 0.46;
   will-change: transform;
 }
 
 .ambient-orb-plum {
-  top: -12%;
-  left: -14%;
-  width: 460px;
-  height: 460px;
-  background: radial-gradient(circle, var(--glow-plum) 0%, transparent 70%);
+  top: -14%;
+  left: -16%;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.42) 0%, transparent 70%);
+  animation: orbDriftTeal 18s ease-in-out infinite alternate;
 }
 
 .ambient-orb-rose {
-  top: 24%;
+  top: 22%;
   right: -18%;
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, var(--glow-rose) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(159, 18, 57, 0.44) 0%, transparent 70%);
+  animation: orbDriftCrimson 18s ease-in-out infinite alternate;
 }
 
 .ambient-orb-amber {
   bottom: -14%;
-  left: 12%;
-  width: 440px;
-  height: 440px;
-  background: radial-gradient(circle, var(--glow-amber) 0%, transparent 70%);
+  left: 10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.42) 0%, transparent 70%);
+  animation: orbDriftIndigo 18s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftTeal {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(42px, 36px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbDriftCrimson {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-44px, 32px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbDriftIndigo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(32px, -38px, 0) scale(1.07);
+  }
 }
 
 /* --- App Shell Container (100% mobile with 14px padding) --- */
@@ -100,14 +131,49 @@ svg {
   gap: 0.9rem;
 }
 
-/* --- Glass Card Base --- */
+/* --- Tactile Glossy Glass Card Base --- */
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(24, 24, 30, 0.74) 42%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 32px rgba(0, 0, 0, 0.38);
   border-radius: var(--radius-card);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.09) 50%,
+    transparent 65%
+  );
+  transform: translate3d(-60%, 0, 0);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-card:hover::before,
+.glass-card:active::before {
+  transform: translate3d(60%, 0, 0);
+}
+
+.glass-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 body.is-loading {
@@ -154,14 +220,23 @@ body.is-loading {
 
 .curtain-glow {
   position: absolute;
-  inset: 0;
+  inset: -10%;
   pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(139, 92, 246, 0.14),
-    rgba(236, 72, 153, 0.08),
-    transparent 70%
-  );
+  background:
+    radial-gradient(circle at 32% 38%, rgba(159, 18, 57, 0.24), transparent 56%),
+    radial-gradient(circle at 68% 54%, rgba(6, 182, 212, 0.2), transparent 58%);
+  filter: blur(64px);
+  animation: curtainGlowDrift 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes curtainGlowDrift {
+  0% {
+    transform: translate3d(-16px, 8px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
 }
 
 .curtain-top-tag {
@@ -197,6 +272,26 @@ body.is-loading {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #71717a;
+}
+
+.curtain-tension-track {
+  width: 124px;
+  height: 2px;
+  margin: 1.15rem auto 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.curtain-tension-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.85), rgba(244, 244, 245, 0.95));
+  transform-origin: left center;
+  transform: scaleX(0.14);
+  will-change: transform;
 }
 
 .curtain-bottom-controls {
@@ -267,7 +362,7 @@ body.is-loading {
    ========================================================== */
 body.is-loading .cascade-card {
   opacity: 0;
-  transform: perspective(900px) translate3d(0, 34px, -20px) rotateX(4.5deg) scale(0.96);
+  transform: perspective(900px) translate3d(0, 32px, -30px) rotateX(4deg) scale(0.95);
   transform-origin: top center;
   will-change: transform, opacity;
 }
@@ -277,9 +372,9 @@ body.is-revealed .cascade-card {
   transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
   transform-origin: top center;
   transition:
-    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.65s ease-out;
-  transition-delay: calc((var(--delay, 1) - 1) * 65ms);
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.58s ease-out;
+  transition-delay: calc((var(--delay, 1) - 1) * 60ms);
 }
 
 body.is-settled .cascade-card {
@@ -299,8 +394,14 @@ body.is-settled .cascade-card {
     scroll-behavior: auto;
   }
 
+  .ambient-orb,
+  .curtain-glow,
   .swipe-chevrons {
     animation: none;
+  }
+
+  .glass-card::before {
+    display: none;
   }
 
   body.is-loading .cascade-card,

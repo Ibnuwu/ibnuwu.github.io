@@ -15,6 +15,8 @@ function setupSwipeCurtain() {
   const lyric = document.getElementById('curtain-lyric');
   const swipeTrigger = document.getElementById('swipe-trigger');
   const horizonEdge = document.getElementById('curtain-horizon-edge');
+  const tensionFill = document.getElementById('curtain-tension-fill');
+  const curtainGlow = curtain ? curtain.querySelector('.curtain-glow') : null;
   const body = document.body;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,27 +48,33 @@ function setupSwipeCurtain() {
       return;
     }
 
+    if (tensionFill) {
+      tensionFill.style.transition = 'transform 0.28s ease-out';
+      tensionFill.style.transform = 'scaleX(1)';
+    }
+
+    curtain.style.transformOrigin = 'center top';
     curtain.style.transition =
-      'transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-    curtain.style.transform = 'translate3d(0, -102%, 0) scale(0.97)';
+      'transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1)';
+    curtain.style.transform = 'perspective(900px) translate3d(0, -104%, 0) rotateX(6deg) scale(0.96)';
     curtain.style.opacity = '0';
 
-    // Overlap 3D spatial card cascade 120ms after curtain lift starts
+    // Overlap 3D spatial card cascade with lifting curtain
     window.setTimeout(() => {
       body.classList.remove('is-loading');
       body.classList.add('is-revealed');
-    }, 120);
+    }, 90);
 
-    // Unmount curtain after 750ms
+    // Unmount curtain at 720ms
     window.setTimeout(() => {
       curtain.style.display = 'none';
       curtain.style.willChange = 'auto';
-    }, 750);
+    }, 720);
 
-    // Clear will-change on cards after animations settle (1100ms)
+    // Clear will-change on cards after animations settle
     window.setTimeout(() => {
       body.classList.add('is-settled');
-    }, 1100);
+    }, 1080);
   };
 
   const resetCurtain = () => {
@@ -87,6 +95,16 @@ function setupSwipeCurtain() {
     if (horizonEdge) {
       horizonEdge.style.transition = 'opacity 0.4s ease';
       horizonEdge.style.opacity = '0.45';
+    }
+
+    if (tensionFill) {
+      tensionFill.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      tensionFill.style.transform = 'scaleX(0.14)';
+    }
+
+    if (curtainGlow) {
+      curtainGlow.style.transition = 'transform 0.4s ease';
+      curtainGlow.style.transform = '';
     }
   };
 
@@ -122,6 +140,16 @@ function setupSwipeCurtain() {
     if (horizonEdge) {
       horizonEdge.style.transition = 'none';
       horizonEdge.style.opacity = String(0.45 + progress * 0.55);
+    }
+
+    if (tensionFill) {
+      tensionFill.style.transition = 'none';
+      tensionFill.style.transform = `scaleX(${0.14 + progress * 0.86})`;
+    }
+
+    if (curtainGlow) {
+      curtainGlow.style.transition = 'none';
+      curtainGlow.style.transform = `translate3d(0, ${currentDeltaY * 0.18}px, 0) scale(${1 + progress * 0.08})`;
     }
   };
 
@@ -226,6 +254,12 @@ function setupSegmentedTabs() {
         panel.setAttribute('hidden', '');
       }
     });
+
+    if (tabName === 'creative' && typeof window.__updateCreativeCarousel === 'function') {
+      window.requestAnimationFrame(() => {
+        window.__updateCreativeCarousel();
+      });
+    }
   };
 
   tabButtons.forEach((btn) => {
@@ -306,5 +340,112 @@ function setupAboutSheet() {
 document.addEventListener('DOMContentLoaded', () => {
   setupSwipeCurtain();
   setupSegmentedTabs();
+  setupCreativeCarousel();
   setupAboutSheet();
 });
+
+/**
+ * 4. 3D Concave Panoramic Creative Carousel (rAF GPU-only)
+ * Computes each slide's distance from track center and applies
+ * rotateY (-28deg to +28deg), depth scale/translateZ, and edge dimming.
+ */
+function setupCreativeCarousel() {
+  const track = document.getElementById('creative-carousel');
+  if (!track) return;
+
+  const slides = Array.from(track.querySelectorAll('.creative-slide'));
+  const dots = Array.from(document.querySelectorAll('#carousel-dots .carousel-dot'));
+  const prevBtn = document.getElementById('carousel-prev-btn');
+  const nextBtn = document.getElementById('carousel-next-btn');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!slides.length) return;
+
+  let rafId = null;
+
+  const updateTransforms = () => {
+    rafId = null;
+    const trackRect = track.getBoundingClientRect();
+    if (!trackRect.width) return;
+
+    const trackCenter = trackRect.left + trackRect.width / 2;
+    let closestIndex = 0;
+    let closestDist = Infinity;
+
+    slides.forEach((slide, index) => {
+      const rect = slide.getBoundingClientRect();
+      const slideCenter = rect.left + rect.width / 2;
+      const offset = (slideCenter - trackCenter) / (trackRect.width * 0.55);
+      const clamped = Math.max(-1.25, Math.min(1.25, offset));
+      const absClamped = Math.min(1, Math.abs(clamped));
+
+      if (Math.abs(slideCenter - trackCenter) < closestDist) {
+        closestDist = Math.abs(slideCenter - trackCenter);
+        closestIndex = index;
+      }
+
+      if (reducedMotion) {
+        slide.style.transform = 'none';
+        slide.style.opacity = '1';
+        return;
+      }
+
+      // Concave cylinder deck: outer cards angle inward (-28deg..+28deg)
+      const rotateY = -clamped * 28;
+      const scale = 1 - absClamped * 0.08;
+      const translateZ = -absClamped * 26;
+      const opacity = Math.max(0.45, 1 - absClamped * 0.55);
+
+      slide.style.transform = `perspective(950px) translate3d(0, 0, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      slide.style.opacity = opacity.toFixed(3);
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('is-active', idx === closestIndex);
+    });
+  };
+
+  const scheduleUpdate = () => {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(updateTransforms);
+  };
+
+  const scrollToSlide = (index) => {
+    const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+    if (!target) return;
+    const left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+    track.scrollTo({
+      left,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
+  track.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.getAttribute('data-slide'));
+      if (!Number.isNaN(idx)) {
+        scrollToSlide(idx);
+      }
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const activeIdx = dots.findIndex((d) => d.classList.contains('is-active'));
+      scrollToSlide(Math.max(0, activeIdx - 1));
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const activeIdx = dots.findIndex((d) => d.classList.contains('is-active'));
+      scrollToSlide(Math.min(slides.length - 1, activeIdx + 1));
+    });
+  }
+
+  window.__updateCreativeCarousel = updateTransforms;
+  updateTransforms();
+}
