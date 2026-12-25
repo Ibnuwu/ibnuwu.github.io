@@ -7,15 +7,15 @@
 
 /**
  * 1. Cinematic Text Scramble + Dissolve Unlock Curtain
- * Runs a 1200ms left-to-right scramble on #scramble-lyric,
- * supports 65px upward swipe, click, wheel, and keyboard unlock.
+ * Starts after a 220ms settle delay, throttled to a 65ms cadence
+ * advancing ~0.5 characters per tick (~2.7s total) with clean glyphs.
  */
 function setupLyricScramble() {
   const targetEl = document.getElementById('scramble-lyric');
   if (!targetEl) return;
 
   const targetText = '"I got Loyalty, got royalty inside my DNA."';
-  const chars = '$#@%&*+?!XZ[]{}/<>_-';
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·—';
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reducedMotion) {
@@ -23,17 +23,15 @@ function setupLyricScramble() {
     return;
   }
 
-  const duration = 1200;
-  const startTime = performance.now();
+  const frameInterval = 65;
+  const stepPerTick = 0.5;
+  let resolvedCursor = 0;
+  let lastTickTime = 0;
 
-  const tick = (now) => {
-    const elapsed = now - startTime;
-    const progress = Math.min(1, elapsed / duration);
-    // Organic ease-out progression
-    const eased = 1 - Math.pow(1 - progress, 2.2);
-    const revealedCount = Math.floor(eased * targetText.length);
-
+  const renderFrame = () => {
+    const revealedCount = Math.floor(resolvedCursor);
     let output = '';
+
     for (let i = 0; i < targetText.length; i += 1) {
       const ch = targetText[i];
       if (ch === ' ') {
@@ -46,15 +44,30 @@ function setupLyricScramble() {
     }
 
     targetEl.textContent = output;
+  };
 
-    if (progress < 1) {
+  const tick = (now) => {
+    if (!lastTickTime) {
+      lastTickTime = now;
+      renderFrame();
+    }
+
+    if (now - lastTickTime >= frameInterval) {
+      lastTickTime = now;
+      resolvedCursor += stepPerTick;
+      renderFrame();
+    }
+
+    if (resolvedCursor < targetText.length) {
       window.requestAnimationFrame(tick);
     } else {
       targetEl.textContent = targetText;
     }
   };
 
-  window.requestAnimationFrame(tick);
+  window.setTimeout(() => {
+    window.requestAnimationFrame(tick);
+  }, 220);
 }
 
 function setupSwipeCurtain() {
